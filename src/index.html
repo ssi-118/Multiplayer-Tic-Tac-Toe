@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon XO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-zinc-950 text-emerald-50 min-h-screen flex items-center justify-center p-4 overflow-hidden">
+
+    <!-- Start Screen -->
+    <div id="home-screen" class="max-w-md w-full text-center space-y-8 animate-fade-in">
+        <div class="space-y-2">
+            <h1
+                class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-emerald-400 to-rose-500">
+                NEON XO
+            </h1>
+        </div>
+
+        <div class="bg-zinc-900/50 p-8 rounded-3xl border border-emerald-900/30 backdrop-blur-xl shadow-2xl">
+            <div class="flex justify-around mb-8 text-4xl font-black">
+                <span class="text-emerald-400 animate-bounce">X</span>
+                <span class="text-rose-500 animate-bounce" style="animation-delay: 0.1s">O</span>
+                <span class="text-emerald-400 animate-bounce" style="animation-delay: 0.2s">X</span>
+            </div>
+            <button id="start-btn"
+                class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black py-4 rounded-2xl transition-all transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                START BATTLE
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="hidden max-w-md w-full animate-slide-up">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-black text-emerald-400">NEON XO</h2>
+            <button id="main-quit-btn"
+                class="group flex items-center gap-2 text-zinc-500 hover:text-rose-400 transition-colors">
+                <span class="text-[10px] font-bold tracking-widest uppercase">Quit</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <!-- Player X Card -->
+            <div class="bg-zinc-900/80 p-4 rounded-2xl border-b-4 border-emerald-500 relative group">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="name-x"
+                        class="text-[10px] uppercase font-bold text-zinc-400 outline-none focus:text-white"
+                        contenteditable="true">Player X</span>
+                    <svg class="w-3 h-3 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                        </path>
+                    </svg>
+                </div>
+                <p id="score-x" class="text-3xl font-black text-white">0</p>
+            </div>
+
+            <!-- Player O Card -->
+            <div class="bg-zinc-900/80 p-4 rounded-2xl border-b-4 border-rose-500 relative group">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="name-o"
+                        class="text-[10px] uppercase font-bold text-zinc-400 outline-none focus:text-white"
+                        contenteditable="true">Player O</span>
+                    <svg class="w-3 h-3 text-zinc-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                        </path>
+                    </svg>
+                </div>
+                <p id="score-o" class="text-3xl font-black text-white">0</p>
+            </div>
+        </div>
+
+        <div id="status"
+            class="w-full text-center mb-4 bg-zinc-900/50 py-2 rounded-xl text-xs font-bold tracking-widest text-emerald-400 uppercase border border-emerald-900/20">
+            Player X'S TURN
+        </div>
+
+        <div class="relative">
+            <div id="board"
+                class="grid grid-cols-3 gap-3 bg-emerald-950/10 p-3 rounded-3xl border border-emerald-900/20 backdrop-blur-md relative">
+                <svg id="strike-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10 hidden"
+                    viewBox="0 0 300 300">
+                    <line id="strike-line" x1="0" y1="0" x2="0" y2="0" stroke="white" stroke-width="10"
+                        stroke-linecap="round" />
+                </svg>
+
+                <button data-index="0"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="1"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="2"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="3"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="4"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="5"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="6"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="7"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+                <button data-index="8"
+                    class="cell h-24 bg-zinc-900/50 rounded-2xl border border-zinc-800 text-4xl font-black transition-all hover:bg-emerald-900/20 cell-active z-20"></button>
+            </div>
+        </div>
+
+        <button id="reset-btn"
+            class="w-full mt-6 bg-emerald-900/20 hover:bg-emerald-900/40 text-emerald-400 text-xs font-bold tracking-[0.2em] py-4 rounded-2xl border border-emerald-900/30 transition-all">
+            RESET MATCH
+        </button>
+    </div>
+
+    <!-- Win Overlay -->
+    <div id="winner-overlay"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 backdrop-blur-xl animate-fade-in">
+        <div class="text-center px-6">
+            <h2 id="overlay-text"
+                class="text-5xl md:text-7xl font-black italic tracking-tighter text-white mb-10 leading-none">WINNER!
+            </h2>
+            <div class="flex flex-col gap-4 max-w-xs mx-auto">
+                <button id="overlay-reset"
+                    class="bg-emerald-500 text-zinc-950 px-8 py-4 rounded-2xl font-black text-xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+                    PLAY AGAIN
+                </button>
+                <button id="overlay-quit"
+                    class="text-zinc-500 font-bold py-3 hover:text-rose-400 transition-colors uppercase tracking-widest text-[10px]">
+                    Quit to Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.text-x { 
+    color: #34d399; /* emerald-400 */
+    text-shadow: 0 0 20px rgba(52, 211, 153, 0.7); 
+}
+
+.text-o { 
+    color: #f43f5e; /* rose-500 */
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.7); 
+}
+
+#strike-svg {
+    padding: 12px;
+}
+
+#strike-line {
+    /* Glowing Strike */
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+    stroke: #ffffff;
+    animation: drawLine 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#overlay-text {
+    text-shadow: 0 0 40px rgba(52, 211, 153, 0.5);
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cell-active {
+    cursor: pointer;
+}
+
+[contenteditable="true"]:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 0 4px;
+}
+
+/* Scrollbar for Zinc-950 context */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #09090b; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
